@@ -1,0 +1,26 @@
+{
+  // Disable Java extension dari scan folder android/ di Flutter project
+  // Tanpa ini, VS Code terus loading "Opening Java Projects" tanpa selesai
+  "java.project.explorer.showNonJavaResources": false,
+  "java.autobuild.enabled": false,
+
+  // Exclude folder android & ios dari Java language server
+  // Ini yang paling penting — mencegah jvm startup yang tidak perlu
+  "java.project.sourcePaths": [],
+  "java.import.exclusions": [
+    "**/android/**",
+    "**/ios/**",
+    "**/build/**",
+    "**/.dart_tool/**"
+  ],
+
+  // Set Dart/Flutter sebagai bahasa utama project ini
+  "editor.defaultFormatter": "Dart-Code.dart-code",
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.selectionHighlight": false,
+    "editor.suggestSelection": "first",
+    "editor.tabCompletion": "onlySnippets",
+    "editor.wordBasedSuggestions": "off"
+  }
+}

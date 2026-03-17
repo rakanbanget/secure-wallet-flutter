@@ -1,0 +1,44 @@
+name: secure_wallet_app
+description: "Secure Wallet App - Portfolio Project for Golang Developer Position"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP Client: Digunakan untuk berkomunikasi dengan backend Golang.
+  # Dipilih karena ringan dan tidak memerlukan code-generation seperti dio,
+  # cocok untuk portofolio yang ingin menunjukkan pemahaman fundamental HTTP.
+  http: ^1.2.1
+
+  # Secure Storage: Menyimpan JWT token di iOS Keychain dan Android Keystore.
+  # INI KRITIS DARI SISI KEAMANAN - jangan pernah simpan token di SharedPreferences
+  # karena mudah dibaca oleh aplikasi lain atau via ADB shell.
+  flutter_secure_storage: ^9.2.2
+
+  # Provider: State management yang direkomendasikan oleh Flutter team.
+  # Dipilih karena ringan, mudah dipahami di interview, dan cukup untuk scope app ini.
+  # Alternatif seperti Riverpod/Bloc terlalu kompleks untuk kebutuhan saat ini.
+  provider: ^6.1.2
+
+  # Google Fonts: Untuk typography profesional tanpa aset font manual.
+  # Membuat app terlihat lebih polished di demo/portfolio.
+  google_fonts: ^6.2.1
+
+  # Intl: Untuk format tanggal dan mata uang sesuai locale lokal.
+  # Digunakan di TransactionListWidget (DateFormat) dan BalanceCardWidget (NumberFormat.currency)
+  intl: ^0.19.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
